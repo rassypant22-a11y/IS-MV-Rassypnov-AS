@@ -1,0 +1,22 @@
+digraph Flow {
+ graph [rankdir=LR, splines=polyline, nodesep=0.25, ranksep=0.4, bgcolor="white", pad=0.15, fontname="DejaVu Sans", label="Укрупненная блок-схема регистрации документа", labelloc=t, fontsize=16];
+ node [shape=box, style="rounded,filled", fillcolor="#f4f7fb", color="#49627c", fontname="DejaVu Sans", fontsize=9, margin="0.13,0.08"];
+ edge [color="#64748b", arrowsize=0.65, fontname="DejaVu Sans", fontsize=8];
+ start [shape=oval,label="Начало",fillcolor="#e3f3eb"];
+ input [label="Получить метаданные\nи проверить реквизиты"];
+ valid [shape=diamond,label="Данные\nкорректны?",fillcolor="#fff3df"];
+ dup [label="Поиск совпадений\nпо ID и реквизитам"];
+ match [shape=diamond,label="Есть\nкандидаты?",fillcolor="#fff3df"];
+ review [label="Проверка сотрудником\nбез автоматического слияния",fillcolor="#fff3df"];
+ save [label="Создать карточку / UUID;\nсохранить связи"];
+ history [label="Записать событие, аудит\nи передать на мониторинг",fillcolor="#e3f3eb"];
+ error [shape=note,label="Ошибка: вернуть на исправление"];
+ start->input->valid;
+ valid->error [label="Нет"];
+ valid->dup [label="Да"];
+ dup->match;
+ match->review [label="Да"];
+ review->save;
+ match->save [label="Нет"];
+ save->history;
+}

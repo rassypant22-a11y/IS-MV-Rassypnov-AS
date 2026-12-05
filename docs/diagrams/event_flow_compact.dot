@@ -1,0 +1,20 @@
+digraph Flow {
+ graph [rankdir=TB, splines=polyline, nodesep=0.25, ranksep=0.36, bgcolor="white", pad=0.15, fontname="DejaVu Sans", label="Алгоритм обработки события и контроля сроков", labelloc=t, fontsize=16];
+ node [shape=box, style="rounded,filled", fillcolor="#f4f7fb", color="#49627c", fontname="DejaVu Sans", fontsize=9, margin="0.12,0.08"];
+ edge [color="#64748b", arrowsize=0.65, fontname="DejaVu Sans", fontsize=8];
+ start [shape=oval,label="Поступило событие",fillcolor="#e3f3eb"];
+ idemp [shape=diamond,label="Событие уже\nобрабатывалось?",fillcolor="#fff3df"];
+ find [label="Найти карточку документа\nпо внешнему идентификатору"];
+ trans [shape=diamond,label="Переход статуса\nдопустим?",fillcolor="#fff3df"];
+ save [label="В одной транзакции сохранить событие\nи обновить текущий статус"];
+ note [label="Сформировать уведомление\nпри ответе / ошибке / просрочке"];
+ audit [label="Записать результат в журнал аудита"];
+ end [shape=oval,label="Завершение",fillcolor="#e3f3eb"];
+ start->idemp;
+ idemp->end [label="Да: повтор"];
+ idemp->find [label="Нет"];
+ find->trans;
+ trans->end [label="Нет: зафиксировать ошибку"];
+ trans->save [label="Да"];
+ save->note->audit->end;
+}

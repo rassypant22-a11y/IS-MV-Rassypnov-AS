@@ -1,0 +1,14 @@
+digraph ER {
+ graph [rankdir=TB, splines=polyline, nodesep=0.25, ranksep=0.4, bgcolor="white", pad=0.15, fontname="DejaVu Sans", labelloc=t, label="Логическая модель: основные сущности", fontsize=16];
+ node [shape=box, style="rounded,filled", fillcolor="#f4f7fb", color="#49627c", fontname="DejaVu Sans", fontsize=9, margin="0.13,0.08"];
+ edge [color="#64748b", arrowsize=0.65, fontname="DejaVu Sans", fontsize=8];
+ {rank=same; Case; Dept;}
+ {rank=same; Type; Status;}
+ Case [label="СУДЕБНОЕ ДЕЛО\nPK id; UQ case_number\ncategory; opened_on; closed_on"];
+ Dept [label="ВЕДОМСТВО\nPK id; UQ code\nname; kind; is_active"];
+ Type [label="ТИП ДОКУМЕНТА\nPK id; UQ code\nname; is_active"];
+ Status [label="СТАТУС\nPK id; UQ code\nname; is_final"];
+ Doc [label="ДОКУМЕНТ\nPK UUID; FK case_id, department_id\nFK type_id, status_id, responsible_user_id\nexternal_id; number; direction; dates", fillcolor="#e3f3eb", color="#3d7859"];
+ Case->Type [style=invis]; Dept->Status [style=invis];
+ Case->Doc [label="1:N"]; Dept->Doc [label="1:N"]; Type->Doc [label="1:N"]; Status->Doc [label="1:N"];
+}

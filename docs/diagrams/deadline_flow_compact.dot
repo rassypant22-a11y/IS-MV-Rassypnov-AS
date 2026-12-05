@@ -1,0 +1,20 @@
+digraph Flow {
+ graph [rankdir=TB, splines=polyline, nodesep=0.25, ranksep=0.36, bgcolor="white", pad=0.15, fontname="DejaVu Sans", label="Алгоритм контроля контрольных сроков", labelloc=t, fontsize=16];
+ node [shape=box, style="rounded,filled", fillcolor="#f4f7fb", color="#49627c", fontname="DejaVu Sans", fontsize=9, margin="0.12,0.08"];
+ edge [color="#64748b", arrowsize=0.65, fontname="DejaVu Sans", fontsize=8];
+ start [shape=oval,label="Запуск по расписанию",fillcolor="#e3f3eb"];
+ select [label="Выбрать незавершенные документы\nс заполненным due_at"];
+ calc [label="Вычислить Tост = Tконтр − Tтек"];
+ check [shape=diamond,label="Срок истек?",fillcolor="#fff3df"];
+ warn [shape=diamond,label="До срока меньше\nпорога предупреждения?",fillcolor="#fff3df"];
+ overdue [label="Отметить просрочку;\nсохранить событие и уведомить"];
+ warning [label="Сформировать предупреждение\nответственному сотруднику"];
+ skip [label="Оставить документ без уведомления"];
+ end [shape=oval,label="Следующий документ / конец",fillcolor="#e3f3eb"];
+ start->select->calc->check;
+ check->overdue [label="Да"];
+ check->warn [label="Нет"];
+ warn->warning [label="Да"];
+ warn->skip [label="Нет"];
+ overdue->end; warning->end; skip->end;
+}

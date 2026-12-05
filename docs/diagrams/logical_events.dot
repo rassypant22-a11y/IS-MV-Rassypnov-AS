@@ -1,0 +1,16 @@
+digraph ER {
+ graph [rankdir=TB, splines=polyline, nodesep=0.28, ranksep=0.4, bgcolor="white", pad=0.15, fontname="DejaVu Sans", labelloc=t, label="Логическая модель: история и проверка повторов", fontsize=16];
+ node [shape=box, style="rounded,filled", fillcolor="#f4f7fb", color="#49627c", fontname="DejaVu Sans", fontsize=9, margin="0.13,0.08"];
+ edge [color="#64748b", arrowsize=0.65, fontname="DejaVu Sans", fontsize=8];
+ Doc [label="ДОКУМЕНТ\nPK UUID",fillcolor="#e3f3eb",color="#3d7859"];
+ Event [label="СОБЫТИЕ ДОКУМЕНТА\nPK UUID; FK document_id, status_id\nevent_code; time; source"];
+ Dup [label="КАНДИДАТ ДУБЛЯ\nPK id; FK document_id, candidate_document_id\nscore; matched_fields; review_status"];
+ Status [label="СТАТУС\nPK id; UQ code"];
+ User [label="ПОЛЬЗОВАТЕЛЬ (auth_user)\nPK id"];
+ {rank=same; Event; Dup;}
+ Doc->Event [label="1:N"];
+ Doc->Dup [label="1:N — исходная запись"];
+ Doc->Dup [label="1:N — найденный кандидат",style=dashed];
+ Status->Event [label="1:N"];
+ User->Dup [label="1:N — проверяющий"];
+}

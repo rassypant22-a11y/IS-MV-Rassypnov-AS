@@ -1,0 +1,72 @@
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required, permission_required
+from django.shortcuts import render, redirect, get_object_or_404
+from .forms import DocumentForm
+from .models import Document, Department
+from .services import register_document, DuplicateReviewRequired
+
+
+@login_required
+@permission_required("documents.view_document", raise_exception=True)
+def document_list(request):
+    qs = Document.objects.select_related("status", "department", "court_case", "document_type")
+    status = request.GET.get("status")
+    department = request.GET.get("department")
+    query = request.GET.get("q")
+    if status:
+        qs = qs.filter(status__code=status)
+    if department:
+        qs = qs.filter(department__code=department)
+    if query:
+        qs = qs.filter(document_number__icontains=query)
+    return render(request, "monitoring/document_list.html", {
+        "documents": qs[:250],
+        "departments": Department.objects.filter(is_active=True),
+    })
+
+
+@login_required
+@permission_required("documents.view_document", raise_exception=True)
+def document_detail(request, pk):
+    doc = get_object_or_404(
+        Document.objects.select_related("status", "department", "court_case", "document_type"),
+        pk=pk,
+    )
+    return render(request, "monitoring/document_detail.html", {
+        "doc": doc, "events": doc.events.select_related("status")
+    })
+
+
+@login_required
+@permission_required("documents.add_document", raise_exception=True)
+def document_create(request):
+    if request.method == "POST":
+        form = DocumentForm(request.POST)
+        if form.is_valid():
+            data = form.cleaned_data
+            payload = {
+                "external_id": data.get("external_id"),
+                "document_number": data["document_number"],
+                "document_type": data["document_type_code"],
+                "case_number": data["case_number"],
+                "department": data["department_code"],
+                "direction": data["direction"],
+                "document_date": data["document_date"],
+                "source": data["source"],
+                "description": data["description"],
+            }
+            try:
+                obj = register_document(payload, request.user)
+                messages.success(request, "Документ зарегистрирован")
+                return redirect("document_detail", pk=obj.pk)
+            except DuplicateReviewRequired as exc:
+                messages.warning(
+                    request,
+                    f"Найдены потенциальные совпадения: {len(exc.candidates)}. "
+                    "Требуется проверка сотрудника; автослияние не выполняется.",
+                )
+            except Exception as exc:
+                messages.error(request, f"Не удалось зарегистрировать документ: {exc}")
+    else:
+        form = DocumentForm()
+    return render(request, "monitoring/document_form.html", {"form": form})

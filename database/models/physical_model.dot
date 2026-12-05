@@ -1,0 +1,35 @@
+digraph Physical {
+ graph [rankdir=TB, splines=polyline, nodesep=0.28, ranksep=0.48, bgcolor="white", pad=0.18, fontname="DejaVu Sans", labelloc=t, label="Физическая модель PostgreSQL: все таблицы и внешние ключи", fontsize=18];
+ node [shape=box, style="rounded,filled", fillcolor="#f5f7fa", color="#52677e", fontname="DejaVu Sans", fontsize=9, margin="0.13,0.08"];
+ edge [color="#64748b", arrowsize=0.65, fontname="DejaVu Sans", fontsize=8];
+ {rank=same; auth_user; court_case; department; document_type; document_status;}
+ {rank=same; document; deadline_rule;}
+ {rank=same; document_event; duplicate_candidate; notification; audit_log;}
+ auth_user [label="auth_user (Django)\nPK id\nСлужебная таблица пользователей",fillcolor="#f3effb",color="#8063a8"];
+ court_case [label="court_case\nPK id · UQ case_number\ncategory · opened_on · closed_on"];
+ department [label="department\nPK id · UQ code\nname · kind · is_active"];
+ document_type [label="document_type\nPK id · UQ code\nname · is_active"];
+ document_status [label="document_status\nPK id · UQ code\nname · is_final"];
+ document [label="document\nPK id UUID · UQ external_id\nFK court_case_id · department_id\nFK document_type_id · status_id\nFK responsible_user_id · linked_document_id",fillcolor="#e3f3eb",color="#3d7859"];
+ deadline_rule [label="deadline_rule\nPK id · FK document_type_id\nFK department_id (nullable)\nduration_hours · warning_hours"];
+ document_event [label="document_event\nPK id UUID · FK document_id\nFK status_id · source_event_id\nevent_code · happened_at · source"];
+ duplicate_candidate [label="duplicate_candidate\nPK id · FK document_id\nFK candidate_document_id\nFK reviewed_by_id · score · review_status"];
+ notification [label="notification\nPK id · FK recipient_id\nFK document_id (nullable)\ntype · message · created_at · read_at"];
+ audit_log [label="audit_log\nPK id · FK actor_id (nullable)\naction · object_type · object_id\nresult · occurred_at · details"];
+ court_case->document [label="1:N"];
+ department->document [label="1:N"];
+ document_type->document [label="1:N"];
+ document_status->document [label="1:N"];
+ document_type->deadline_rule [label="1:N"];
+ department->deadline_rule [label="0..1:N"];
+ document->document_event [label="1:N"];
+ document_status->document_event [label="1:N"];
+ document->duplicate_candidate [label="1:N: документ"];
+ document->duplicate_candidate [label="1:N: кандидат",style=dashed,constraint=false];
+ document->notification [label="0..1:N"];
+ auth_user->document [label="0..1:N: ответственный"];
+ auth_user->duplicate_candidate [label="0..1:N: проверяющий"];
+ auth_user->notification [label="1:N: получатель"];
+ auth_user->audit_log [label="0..1:N: исполнитель"];
+ document->document [label="0..1:N: linked_document_id",style=dashed,constraint=false];
+}

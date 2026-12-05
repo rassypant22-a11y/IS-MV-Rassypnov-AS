@@ -1,0 +1,24 @@
+digraph UMLState {
+ graph [rankdir=TB, splines=polyline, nodesep=0.24, ranksep=0.34, bgcolor="white", pad=0.16, fontname="DejaVu Sans", labelloc=t, label="UML: диаграмма состояний — Выявление дублирования", fontsize=18];
+ node [shape=box, style="rounded,filled", fillcolor="#f4f7fb", color="#52677e", fontname="DejaVu Sans", fontsize=11, margin="0.16,0.11"];
+ edge [color="#64748b", arrowsize=0.7, fontname="DejaVu Sans", fontsize=9];
+initial [shape=circle, label="", width=0.18, height=0.18, fixedsize=true, style=filled, fillcolor="#243447", color="#243447"];
+candidate_set [label="Набор сравниваемых записей"];
+matching [label="Сопоставление реквизитов"];
+none [label="Совпадений нет"];
+found [label="Кандидаты выявлены"];
+review [label="Проверка сотрудником"];
+confirmed [label="Повтор подтвержден"];
+rejected [label="Повтор не подтвержден"];
+final [shape=doublecircle, label="", width=0.22, height=0.22, fixedsize=true, style=filled, fillcolor="#e3f3eb", color="#3d7859", xlabel="Результат сохранен"];
+initial->candidate_set [label="новый документ"];
+candidate_set->matching [label="получить записи"];
+matching->none [label="балл ниже порога"];
+matching->found [label="балл не ниже порога"];
+none->final [label="зафиксировать отсутствие"];
+found->review [label="передать на проверку"];
+review->confirmed [label="сотрудник подтвердил"];
+review->rejected [label="сотрудник отклонил"];
+confirmed->final [label="пометить needs_review"];
+rejected->final [label="сохранить решение"];
+}

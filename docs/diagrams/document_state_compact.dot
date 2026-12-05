@@ -1,0 +1,29 @@
+digraph State {
+ graph [rankdir=TB, splines=polyline, nodesep=0.3, ranksep=0.38, bgcolor="white", pad=0.15, fontname="DejaVu Sans", label="Диаграмма состояний электронного документа", labelloc=t, fontsize=16];
+ node [shape=oval, style="filled", fillcolor="#f4f7fb", color="#49627c", fontname="DejaVu Sans", fontsize=9, margin="0.10,0.06"];
+ edge [color="#64748b", arrowsize=0.65, fontname="DejaVu Sans", fontsize=8];
+ initial [shape=point,label="",width=.12];
+ reg [label="Зарегистрирован"];
+ sent [label="Отправлен"];
+ delivered [label="Доставлен"];
+ response [label="Получен ответ",fillcolor="#e3f3eb"];
+ closed [label="Завершен",peripheries=2,fillcolor="#e3f3eb"];
+ review [label="Требует проверки",fillcolor="#fff3df"];
+ overdue [label="Просрочен",fillcolor="#fdecec"];
+ error [label="Ошибка",fillcolor="#fdecec"];
+ initial->reg;
+ reg->sent [label="официальная отправка подтверждена"];
+ sent->delivered [label="подтверждение доставки"];
+ delivered->response [label="ответ ведомства"];
+ response->closed [label="сотрудник завершил сопровождение"];
+ delivered->closed [label="завершено без ответа"];
+ reg->review [label="совпадение реквизитов"];
+ review->reg [label="решение сотрудника"];
+ sent->overdue [label="истек срок"];
+ delivered->overdue [label="истек срок"];
+ overdue->delivered [label="подтверждение доставки"];
+ overdue->response [label="ответ ведомства"];
+ reg->error [label="ошибка"];
+ sent->error [label="ошибка передачи"];
+ error->reg [label="исправление"];
+}

@@ -38,7 +38,6 @@ IS-MV-Rassypnov-AS/
 │   ├── architecture.md
 │   ├── requirements.md
 │   └── diagrams/
-├── templates/
 └── tests/                  
 ```
 

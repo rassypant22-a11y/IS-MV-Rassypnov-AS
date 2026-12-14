@@ -16,3 +16,77 @@
 - Django
 - PostgreSQL
 - Git
+
+# Структура проекта
+
+```text
+IS-MV-Rassypnov-AS/
+├── README.md
+├── .gitignore
+├── requirements.txt
+├── config/
+│   └── settings/
+├── apps/
+│   ├── documents/
+│   ├── monitoring/
+│   ├── notifications/
+│   ├── reports/
+│   └── accounts/
+├── database/
+│   └── models/
+├── docs/
+│   ├── architecture.md
+│   ├── requirements.md
+│   └── diagrams/
+└── tests/                  
+```
+
+## Основные модули
+
+- `apps/documents/` — справочники и документы, проверка входной информации, регистрация, выявление дубликатов и привязка ответов;
+- `apps/monitoring/` — обработка событий, переходы статусов, контроль сроков и аудит;
+- `apps/notifications/` — уведомления для ответственных сотрудников;
+- `apps/reports/` — сводные отчеты и JSON-endpoint;
+- `apps/accounts/` — маршруты входа/выхода и вспомогательные проверки доступа;
+- `config/settings/` — настройки Django;
+- `database/models/` — SQL-схема, запросы и файлы моделей;
+- `docs/` — архитектура, требования и диаграммы;
+
+
+Единый `unittest`-набор содержит **44 тестовых метода**:
+
+| Набор | Файл | Число тестов |
+|---|---|---:|
+| Проверка доменной логики | `tests/test_domain_quality.py` | 23 |
+| Фильтры реестра | `tests/test_query_filters.py` | 8 |
+| Сериализация CSV/XLSX | `tests/test_report_exporters.py` | 6 |
+| Сценарии ПТ-01–ПТ-07 | `tests/test_user_scenarios.py` | 7 |
+| **Всего** |  | **44** |
+
+Итого в отчёте это отражено как **37 модульных/компонентных проверок + 7 сценарных = 44**. CPU-нагрузочный скрипт, HTTP-пробник и чек-лист резервного копирования в эти 44 теста не входят.
+
+Контрольный запуск на подготовленной структуре `overlay/` завершился результатом **44/44 OK**. Протокол — `verification/test_results.txt`.
+
+## Что содержит overlay
+
+- `overlay/apps/documents/domain.py` — очищает строковые значения до проверки обязательных полей, нормализует `direction`, проверяет формат даты и типы реквизитов.
+- `overlay/apps/documents/query_filters.py` — фильтрует реестр по номеру документа, точной дате, диапазону дат, номеру судебного дела, ведомству и статусу; некорректные даты и обратный диапазон отклоняются.
+- `overlay/apps/documents/views.py` — подключает фильтры к `document_list`; при некорректных датах не показывает случайный полный список.
+- `overlay/apps/reports/exporters.py` — преобразует сводку в строки, CSV (UTF-8 BOM, разделитель `;`) и XLSX.
+- `overlay/apps/reports/views.py` — добавляет защищённое представление `report_export`, использующее тот же `build_summary_report`, что и JSON-отчёт.
+- `database/quality_indexes.sql` — индексы под фильтры по дате, делу, статусу и ведомству.
+- `snippets/` — форма поиска, ссылки экспорта и фрагмент URL-маршрута.
+
+
+## Нагрузочные проверки
+
+- `tests/load_test_domain_quality.py` — CPU-нагрузка доменных функций в памяти Python. Её фактические результаты находятся в `verification/load_results.csv`; диаграмма — `verification/performance.png`.
+- `tests/http_load_probe.py` — read-only HTTP-пробник для запуска после развертывания Django/PostgreSQL. Он не входит в набор 44 и не запускался при формировании CSV CPU-замеров.
+- `database/quality_indexes.sql` — SQL-индексы для ускорения новых фильтров; требуется выполнить на тестовой БД после проверки фактической схемы.
+
+## Что включено и что требует отдельного приёмочного прогона
+
+Исправления валидации, фильтров и сериализации реализованы в overlay и покрыты 23 + 8 + 6 тестами. В проект пользователя они попадут после переноса файлов в Git-ветку.
+
+В overlay сохранены декораторы `login_required` и `permission_required("documents.view_document")` для экспорта. Автоматическое тестирование реальных ролей через Django test client, браузерное прохождение форм, HTTP/SQL-нагрузка на работающем сервере и проверка восстановления PostgreSQL из резервной копии остаются отдельными приёмочными действиями. Для них включены `verification/manual_acceptance.md`, `tests/http_load_probe.py` и `ops/backup_restore_checklist.md`.
+

@@ -24,8 +24,8 @@ def document_list(request):
     query.pop("page", None)
     return render(request, "monitoring/document_list.html", {
         "documents": page, "page_obj": page, "query": query.urlencode(),
-        "departments": Department.objects.filter(is_active=True),
-        "statuses": DocumentStatus.objects.all(),
+        "departments": Department.objects.filter(is_active=True).order_by("name"),
+        "statuses": DocumentStatus.objects.all().order_by("id"),
     })
 
 

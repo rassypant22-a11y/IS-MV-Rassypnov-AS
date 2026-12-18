@@ -111,3 +111,9 @@ def register_response(payload: dict, actor):
     write_audit(actor, "RESPONSE_LINKED", answer,
                 request_id=str(request_doc.pk))
     return answer
+
+
+@transaction.atomic
+def register_document_batch(payloads, actor):
+    """Atomically accept a packet from a permitted connector; rollback on error."""
+    return [register_document(payload, actor) for payload in payloads]

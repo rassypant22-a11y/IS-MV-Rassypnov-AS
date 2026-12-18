@@ -23,3 +23,6 @@ Thumbs.db
 # Django
 staticfiles/
 media/
+# Local acceptance artifacts and secrets
+*.sqlite3
+/test-artifacts/

@@ -15,6 +15,7 @@ class DocumentForm(forms.Form):
     document_date = forms.DateField(
         widget=forms.DateInput(attrs={"type": "date"}), label="Дата документа"
     )
+    due_at = forms.DateTimeField(required=False, widget=forms.DateTimeInput(attrs={"type": "datetime-local"}), label="Контрольный срок")
     source = forms.CharField(max_length=32, initial="MANUAL", label="Источник")
     description = forms.CharField(
         required=False, widget=forms.Textarea(attrs={"rows": 3}), label="Примечание"

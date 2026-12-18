@@ -1,8 +1,10 @@
 from django.contrib import messages
+from django.db import IntegrityError
+from .domain import ValidationError
 from django.contrib.auth.decorators import login_required, permission_required
 from django.shortcuts import render, redirect, get_object_or_404
 from .forms import DocumentForm
-from .models import Document, Department
+from .models import Document, Department, CourtCase, DocumentStatus, DocumentType
 from .services import register_document, DuplicateReviewRequired
 
 
@@ -53,6 +55,7 @@ def document_create(request):
                 "direction": data["direction"],
                 "document_date": data["document_date"],
                 "source": data["source"],
+                "due_at": data.get("due_at"),
                 "description": data["description"],
             }
             try:
@@ -65,8 +68,9 @@ def document_create(request):
                     f"Найдены потенциальные совпадения: {len(exc.candidates)}. "
                     "Требуется проверка сотрудника; автослияние не выполняется.",
                 )
-            except Exception as exc:
-                messages.error(request, f"Не удалось зарегистрировать документ: {exc}")
+            except (ValidationError, IntegrityError, CourtCase.DoesNotExist,
+                    DocumentType.DoesNotExist, Department.DoesNotExist, DocumentStatus.DoesNotExist):
+                messages.error(request, "Регистрация отклонена. Проверьте реквизиты; сохранённые данные не изменены.")
     else:
         form = DocumentForm()
     return render(request, "monitoring/document_form.html", {"form": form})

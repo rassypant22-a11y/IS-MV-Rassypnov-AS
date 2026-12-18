@@ -18,7 +18,8 @@ class DocumentForm(forms.Form):
     due_at = forms.DateTimeField(required=False, widget=forms.DateTimeInput(attrs={"type": "datetime-local"}), label="Контрольный срок")
     source = forms.CharField(max_length=32, initial="MANUAL", label="Источник")
     description = forms.CharField(
-        required=False, widget=forms.Textarea(attrs={"rows": 3}), label="Примечание"
+        required=False, max_length=500, widget=forms.Textarea(attrs={"rows": 3}),
+        label="Примечание", help_text="Не более 500 символов."
     )
 
     def clean(self):

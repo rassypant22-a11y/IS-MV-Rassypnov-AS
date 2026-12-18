@@ -11,7 +11,7 @@ from .services import register_document, DuplicateReviewRequired
 @login_required
 @permission_required("documents.view_document", raise_exception=True)
 def document_list(request):
-    qs = Document.objects.select_related("status", "department", "court_case", "document_type")
+    qs = Document.objects.select_related("status", "department", "court_case", "document_type").order_by("-document_date", "-registered_at", "pk")
     status = request.GET.get("status")
     department = request.GET.get("department")
     query = request.GET.get("q")
@@ -23,7 +23,8 @@ def document_list(request):
         qs = qs.filter(document_number__icontains=query)
     return render(request, "monitoring/document_list.html", {
         "documents": qs[:250],
-        "departments": Department.objects.filter(is_active=True),
+        "departments": Department.objects.filter(is_active=True).order_by("name"),
+        "statuses": DocumentStatus.objects.all().order_by("id"),
     })
 
 

@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<h1>Стандартный отчёт</h1><form method="get" class="card">{{ form.as_p }}<button class="btn">Сформировать отчёт</button></form>
+{% if report %}<div class="card">
+<p>Всего документов: <strong id="total">{{ report.total }}</strong></p>
+<p>Отправлено запросов: {{ report.sent_requests }}</p>
+<p>Получено ответов: {{ report.received_responses }}</p>
+<p>Документов в статусе «Ошибка»: {{ report.errors }}</p>
+<p>Просрочено: {{ report.overdue }} ({{ report.overdue_percent }} %)</p>
+<p>Среднее время обработки: {{ report.average_processing_hours|default_if_none:"нет данных" }} ч.</p>
+<h2>По статусам</h2><table>{% for name,count in report.by_status.items %}<tr><th>{{ name }}</th><td>{{ count }}</td></tr>{% endfor %}</table>
+<p><a class="btn" href="{% url 'report_export' %}?{{ query }}&amp;format=csv">Скачать CSV</a> <a class="btn" href="{% url 'report_export' %}?{{ query }}&amp;format=xlsx">Скачать XLSX</a></p>
+</div>{% endif %}
+{% endblock %}

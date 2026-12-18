@@ -5,6 +5,8 @@ from .query_filters import InvalidDocumentFilter, apply_document_filters
 from .domain import ValidationError
 from django.contrib.auth.decorators import login_required, permission_required
 from django.shortcuts import render, redirect, get_object_or_404
+from django.views.decorators.http import require_POST
+from apps.monitoring.services import process_event, check_deadlines
 from .forms import DocumentForm
 from .models import Document, Department, CourtCase, DocumentStatus, DocumentType
 from .services import register_document, DuplicateReviewRequired
@@ -37,7 +39,8 @@ def document_detail(request, pk):
         pk=pk,
     )
     return render(request, "monitoring/document_detail.html", {
-        "doc": doc, "events": doc.events.select_related("status")
+        "doc": doc, "events": doc.events.select_related("status"),
+        "statuses": DocumentStatus.objects.all(),
     })
 
 
@@ -76,3 +79,26 @@ def document_create(request):
     else:
         form = DocumentForm()
     return render(request, "monitoring/document_form.html", {"form": form})
+
+
+@login_required
+@permission_required("documents.change_document", raise_exception=True)
+@require_POST
+def document_event(request, pk):
+    get_object_or_404(Document, pk=pk)
+    code = request.POST.get("status", "")
+    try:
+        process_event(pk, status_code=code, event_code=code, source="MANUAL", actor=request.user)
+        messages.success(request, "Событие зарегистрировано")
+    except (ValidationError, DocumentStatus.DoesNotExist):
+        messages.error(request, "Недопустимое событие или переход статуса.")
+    return redirect("document_detail", pk=pk)
+
+
+@login_required
+@permission_required("documents.change_document", raise_exception=True)
+@require_POST
+def deadline_check(request):
+    result = check_deadlines()
+    messages.success(request, f"Контроль сроков: предупреждений {result['warning']}; просрочек {result['overdue']}")
+    return redirect("dashboard")

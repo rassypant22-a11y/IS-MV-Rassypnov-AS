@@ -1,0 +1,45 @@
+Auto-merging apps/documents/views.py
+CONFLICT (content): Merge conflict in apps/documents/views.py
+Automatic merge failed; fix conflicts and then commit the result.
+UU apps/documents/views.py
+diff --cc apps/documents/views.py
+index 20e4cf4,71c70e6..0000000
+--- a/apps/documents/views.py
++++ b/apps/documents/views.py
+@@@ -13,19 -11,20 +13,36 @@@ from .services import register_document
+  @login_required
+  @permission_required("documents.view_document", raise_exception=True)
+  def document_list(request):
+++<<<<<<< HEAD
+ +    qs = Document.objects.select_related("status", "department", "court_case", "document_type")
+ +    try:
+ +        qs = apply_document_filters(qs, request.GET)
+ +    except InvalidDocumentFilter as exc:
+ +        messages.error(request, str(exc))
+ +        qs = qs.none()
+ +    page = Paginator(qs.order_by("-document_date", "-registered_at", "pk"), 50).get_page(request.GET.get("page"))
+ +    query = request.GET.copy()
+ +    query.pop("page", None)
+ +    return render(request, "monitoring/document_list.html", {
+ +        "documents": page, "page_obj": page, "query": query.urlencode(),
+ +        "departments": Department.objects.filter(is_active=True),
+ +        "statuses": DocumentStatus.objects.all(),
+++=======
++     qs = Document.objects.select_related("status", "department", "court_case", "document_type").order_by("-document_date", "-registered_at", "pk")
++     status = request.GET.get("status")
++     department = request.GET.get("department")
++     query = request.GET.get("q")
++     if status:
++         qs = qs.filter(status__code=status)
++     if department:
++         qs = qs.filter(department__code=department)
++     if query:
++         qs = qs.filter(document_number__icontains=query)
++     return render(request, "monitoring/document_list.html", {
++         "documents": qs[:250],
++         "departments": Department.objects.filter(is_active=True).order_by("name"),
++         "statuses": DocumentStatus.objects.all().order_by("id"),
+++>>>>>>> fix/V2.0-registry
+      })
+  
+  

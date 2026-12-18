@@ -35,9 +35,11 @@ def process_event(document_id, *, status_code: str, event_code: str, source: str
         details=details or {},
     )
     doc.status = new_status
+    if new_status.code == "SENT" and doc.sent_at is None:
+        doc.sent_at = event_time
     if new_status.is_final:
         doc.completed_at = event_time
-    doc.save(update_fields=["status", "completed_at"])
+    doc.save(update_fields=["status", "completed_at", "sent_at"])
     write_audit(actor, "DOCUMENT_EVENT", doc, event_code=event_code,
                 status=new_status.code, source=source)
     if event_code in {"RESPONSE_RECEIVED", "TECHNICAL_ERROR", "DEADLINE_EXCEEDED"}:
@@ -78,7 +80,7 @@ def check_deadlines(now=None):
             )
             processed["warning"] += int(created is not None)
         elif state == "OVERDUE":
-            if doc.status.code != "OVERDUE":
+            if doc.status.code != "OVERDUE" and domain.transition_allowed(doc.status.code, "OVERDUE"):
                 process_event(doc.pk, status_code="OVERDUE", event_code="DEADLINE_EXCEEDED",
                               source="SCHEDULER")
                 processed["overdue"] += 1

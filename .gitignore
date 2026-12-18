@@ -26,3 +26,6 @@ media/
 # Local acceptance artifacts and secrets
 *.sqlite3
 /test-artifacts/
+
+verification/lr7/downloads/
+verification/lr7/failure.png

@@ -1,0 +1,49 @@
+test_final (test_domain_quality.DeadlineTests.test_final) ... ok
+test_normal (test_domain_quality.DeadlineTests.test_normal) ... ok
+test_overdue (test_domain_quality.DeadlineTests.test_overdue) ... ok
+test_warning_boundary (test_domain_quality.DeadlineTests.test_warning_boundary) ... ok
+test_all_required_whitespace_only_fields_are_rejected (test_domain_quality.DocumentValidationTests.test_all_required_whitespace_only_fields_are_rejected) ... ok
+test_date_object_is_supported (test_domain_quality.DocumentValidationTests.test_date_object_is_supported) ... ok
+test_document_number_limit_is_enforced (test_domain_quality.DocumentValidationTests.test_document_number_limit_is_enforced) ... ok
+test_invalid_direction_is_rejected (test_domain_quality.DocumentValidationTests.test_invalid_direction_is_rejected) ... ok
+test_invalid_iso_date_is_rejected (test_domain_quality.DocumentValidationTests.test_invalid_iso_date_is_rejected) ... ok
+test_missing_field_is_rejected (test_domain_quality.DocumentValidationTests.test_missing_field_is_rejected) ... ok
+test_non_string_document_number_is_rejected (test_domain_quality.DocumentValidationTests.test_non_string_document_number_is_rejected) ... ok
+test_valid_payload_is_trimmed_and_direction_uppercased (test_domain_quality.DocumentValidationTests.test_valid_payload_is_trimmed_and_direction_uppercased) ... ok
+test_all_matches_score_100 (test_domain_quality.DuplicateScoreTests.test_all_matches_score_100) ... ok
+test_arguments_are_keyword_only (test_domain_quality.DuplicateScoreTests.test_arguments_are_keyword_only) ... ok
+test_external_id_and_number_score_70 (test_domain_quality.DuplicateScoreTests.test_external_id_and_number_score_70) ... ok
+test_no_matches_score_zero (test_domain_quality.DuplicateScoreTests.test_no_matches_score_zero) ... ok
+test_closed_to_sent (test_domain_quality.TransitionAndMetricTests.test_closed_to_sent) ... ok
+test_empty_processing_average (test_domain_quality.TransitionAndMetricTests.test_empty_processing_average) ... ok
+test_overdue_percentage (test_domain_quality.TransitionAndMetricTests.test_overdue_percentage) ... ok
+test_processing_average (test_domain_quality.TransitionAndMetricTests.test_processing_average) ... ok
+test_registered_to_sent (test_domain_quality.TransitionAndMetricTests.test_registered_to_sent) ... ok
+test_same_status (test_domain_quality.TransitionAndMetricTests.test_same_status) ... ok
+test_zero_denominator (test_domain_quality.TransitionAndMetricTests.test_zero_denominator) ... ok
+test_all_supported_filters (test_query_filters.DocumentFilterTests.test_all_supported_filters) ... ok
+test_date_range (test_query_filters.DocumentFilterTests.test_date_range) ... ok
+test_empty_filters_leave_queryset_unchanged (test_query_filters.DocumentFilterTests.test_empty_filters_leave_queryset_unchanged) ... ok
+test_exact_date (test_query_filters.DocumentFilterTests.test_exact_date) ... ok
+test_invalid_date_is_not_silently_ignored (test_query_filters.DocumentFilterTests.test_invalid_date_is_not_silently_ignored) ... ok
+test_reversed_date_range_is_rejected (test_query_filters.DocumentFilterTests.test_reversed_date_range_is_rejected) ... ok
+test_search_by_case_number (test_query_filters.DocumentFilterTests.test_search_by_case_number) ... ok
+test_search_by_number (test_query_filters.DocumentFilterTests.test_search_by_number) ... ok
+test_aggregate_dict_becomes_key_value_table (test_report_exporters.ReportExporterTests.test_aggregate_dict_becomes_key_value_table) ... ok
+test_csv_is_utf8_with_bom_and_semicolon_delimiter (test_report_exporters.ReportExporterTests.test_csv_is_utf8_with_bom_and_semicolon_delimiter) ... ok
+test_empty_report_has_header (test_report_exporters.ReportExporterTests.test_empty_report_has_header) ... ok
+test_list_of_rows_is_preserved (test_report_exporters.ReportExporterTests.test_list_of_rows_is_preserved) ... ok
+test_nested_dict_is_flattened (test_report_exporters.ReportExporterTests.test_nested_dict_is_flattened) ... ok
+test_xlsx_is_valid_workbook (test_report_exporters.ReportExporterTests.test_xlsx_is_valid_workbook) ... ok
+test_pt01_register_valid_document_payload (test_user_scenarios.UserScenarioTests.test_pt01_register_valid_document_payload) ... ok
+test_pt02_reject_missing_or_whitespace_data (test_user_scenarios.UserScenarioTests.test_pt02_reject_missing_or_whitespace_data) ... ok
+test_pt03_find_duplicate_candidate_without_auto_deletion (test_user_scenarios.UserScenarioTests.test_pt03_find_duplicate_candidate_without_auto_deletion) ... ok
+test_pt04_validate_delivery_status_transition (test_user_scenarios.UserScenarioTests.test_pt04_validate_delivery_status_transition) ... ok
+test_pt05_check_warning_and_overdue_deadlines (test_user_scenarios.UserScenarioTests.test_pt05_check_warning_and_overdue_deadlines) ... ok
+test_pt06_search_by_date_and_case_number (test_user_scenarios.UserScenarioTests.test_pt06_search_by_date_and_case_number) ... ok
+test_pt07_export_report_to_csv_and_xlsx (test_user_scenarios.UserScenarioTests.test_pt07_export_report_to_csv_and_xlsx) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 0.240s
+
+OK

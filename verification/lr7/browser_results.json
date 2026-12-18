@@ -1,0 +1,52 @@
+[
+  {
+    "id": "V1.0",
+    "result": "PASS",
+    "detail": "В форме регистрации maxlength=500 и подсказка «Не более 500 символов»."
+  },
+  {
+    "id": "PT-01",
+    "result": "PASS",
+    "detail": "Карточка LR7-UI-01 и событие REGISTERED отображены."
+  },
+  {
+    "id": "PT-02",
+    "result": "PASS",
+    "detail": "Пробельный номер дела отклонён формой, карточка не создана."
+  },
+  {
+    "id": "PT-03",
+    "result": "PASS",
+    "detail": "Повтор: найден один кандидат, автослияние отсутствует."
+  },
+  {
+    "id": "PT-04",
+    "result": "PASS",
+    "detail": "Из REGISTERED через SENT в DELIVERED; история отображает оба события."
+  },
+  {
+    "id": "PT-05",
+    "result": "PASS",
+    "detail": "NORMAL: без уведомления; WARNING: предупреждение; OVERDUE: просрочка (по 1)."
+  },
+  {
+    "id": "PT-06",
+    "result": "PASS",
+    "detail": "Все фильтры совместно: 50 из 10000; обратный диапазон: ошибка, 0."
+  },
+  {
+    "id": "PT-07",
+    "result": "PASS",
+    "detail": "Стандартный отчёт по 10000; CSV (BOM) и XLSX совпадают по всем показателям. csv: browser download event; HTTP attachment verified; local save canceled; xlsx: browser download event; HTTP attachment verified; local save canceled"
+  },
+  {
+    "id": "NF-03",
+    "result": "PASS",
+    "detail": "5 браузерных повторов: max поиск 0.1323 с; max отчёт 0.1343 с."
+  },
+  {
+    "id": "NF-05",
+    "result": "PASS",
+    "detail": "Анонимный реестр перенаправляет на вход; пользователь без прав получает 403 для реестра и экспорта."
+  }
+]

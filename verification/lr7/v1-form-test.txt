@@ -1,0 +1,9 @@
+test_description_length_boundary (apps.documents.tests.test_form_length.DescriptionLengthTests.test_description_length_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+Found 1 test(s).
+Skipping setup of unused database(s): default.
+System check identified no issues (0 silenced).

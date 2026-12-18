@@ -88,7 +88,7 @@ def document_event(request, pk):
     get_object_or_404(Document, pk=pk)
     code = request.POST.get("status", "")
     try:
-        process_event(pk, status_code=code, event_code=code, source="MANUAL", actor=request.user)
+        process_event(pk, status_code=code, event_code={"ERROR": "TECHNICAL_ERROR"}.get(code, code), source="MANUAL", actor=request.user)
         messages.success(request, "Событие зарегистрировано")
     except (ValidationError, DocumentStatus.DoesNotExist):
         messages.error(request, "Недопустимое событие или переход статуса.")

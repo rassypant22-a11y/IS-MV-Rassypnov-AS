@@ -1,0 +1,12 @@
+﻿Показатель;Значение
+total;10000
+overdue;1
+sent_requests;4
+received_responses;0
+errors;0
+average_processing_hours;
+overdue_percent;0.01
+by_status.Доставлен;1
+by_status.Просрочен;1
+by_status.Отправлен;2
+by_status.Зарегистрирован;9996

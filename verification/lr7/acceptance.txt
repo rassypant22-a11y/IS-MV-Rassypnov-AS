@@ -1,0 +1,14 @@
+waiting for server to start.... done
+server started
+Справочники ИС-МВ созданы или обновлены
+Synthetic records: 9999
+V1.0 В форме регистрации maxlength=500 и подсказка «Не более 500 символов».
+PT-01 Карточка LR7-UI-01 и событие REGISTERED отображены.
+PT-02 Пробельный номер дела отклонён формой, карточка не создана.
+PT-03 Повтор: найден один кандидат, автослияние отсутствует.
+PT-04 Из REGISTERED через SENT в DELIVERED; история отображает оба события.
+PT-05 NORMAL: без уведомления; WARNING: предупреждение; OVERDUE: просрочка (по 1).
+PT-06 Все фильтры совместно: 50 из 10000; обратный диапазон: ошибка, 0.
+PT-07 Стандартный отчёт по 10000; CSV (BOM) и XLSX совпадают по всем показателям. csv: browser download event; HTTP attachment verified; local save canceled; xlsx: browser download event; HTTP attachment verified; local save canceled
+NF-03 5 браузерных повторов: max поиск 0.1323 с; max отчёт 0.1343 с.
+NF-05 Анонимный реестр перенаправляет на вход; пользователь без прав получает 403 для реестра и экспорта.

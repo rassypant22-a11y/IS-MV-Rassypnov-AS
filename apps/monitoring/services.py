@@ -80,7 +80,7 @@ def check_deadlines(now=None):
             )
             processed["warning"] += int(created is not None)
         elif state == "OVERDUE":
-            if doc.status.code != "OVERDUE":
+            if doc.status.code != "OVERDUE" and domain.transition_allowed(doc.status.code, "OVERDUE"):
                 process_event(doc.pk, status_code="OVERDUE", event_code="DEADLINE_EXCEEDED",
                               source="SCHEDULER")
                 processed["overdue"] += 1
